@@ -1,0 +1,41 @@
+{
+  "runs": [
+    {
+      "ready_ms": 850,
+      "fcp_ms": 820,
+      "bytes_from_resources": 268034
+    },
+    {
+      "ready_ms": 862,
+      "fcp_ms": 836,
+      "bytes_from_resources": 268034
+    },
+    {
+      "ready_ms": 913,
+      "fcp_ms": 884,
+      "bytes_from_resources": 268034
+    },
+    {
+      "ready_ms": 839,
+      "fcp_ms": 816,
+      "bytes_from_resources": 268034
+    },
+    {
+      "ready_ms": 869,
+      "fcp_ms": 840,
+      "bytes_from_resources": 268034
+    }
+  ],
+  "configuration": {
+    "engine": "Chromium",
+    "viewport": "390x844",
+    "cold_context": true,
+    "cache": false,
+    "latency_ms": 80,
+    "download_mbps": 4,
+    "upload_mbps": 1,
+    "cpu_throttle": 2
+  },
+  "ready_criterion": "notice consent control visible plus two animation frames",
+  "passed": true
+}

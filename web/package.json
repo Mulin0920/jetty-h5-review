@@ -1,0 +1,8 @@
+{
+  "name":"jetty-application-review",
+  "version":"1.0.0",
+  "private":true,
+  "scripts":{"build":"node build.cjs","e2e":"node ../checks/journey.cjs"},
+  "dependencies":{"react":"19.3.1","react-dom":"19.3.1"},
+  "devDependencies":{"esbuild":"0.28.2","playwright":"1.62.1"}
+}

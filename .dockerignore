@@ -1,0 +1,15 @@
+**
+!Dockerfile
+!api/
+!api/*.py
+!api/requirements.txt
+!checks/
+!checks/*.py
+!web/
+!web/*.css
+!web/*.jsx
+!web/*.html
+!web/*.svg
+!web/*.cjs
+!web/package.json
+!web/pnpm-lock.yaml

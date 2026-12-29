@@ -1,0 +1,11 @@
+ok consent required, current notice and valid source
+ok separate sessions and no appointment before completion
+ok end_minor and erase
+ok disallowed input, duplicate operation and stale state
+ok policy sources and notice, no field advancement
+ok seven fields, nullable vehicle status and station contract
+ok reserve, reschedule, cancel and stale booking
+ok amend, pause, resume, copy and all six event types
+ok internal-only fixed data sample and reason
+ok withdrawal invalidates session and access to copy
+PASS 51 requests postgres

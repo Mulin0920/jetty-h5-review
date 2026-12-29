@@ -1,0 +1,77 @@
+name: jetty-applicant-demo
+services:
+  bootstrap:
+    image: python:3.12.16-slim
+    network_mode: none
+    command: ["python","-B","/src/bootstrap.py"]
+    volumes:
+      - ./ops:/src:ro
+      - appkeys:/runtime
+      - pgkeys:/pg
+      - cachekeys:/cache
+  db:
+    image: postgres:16.16-bookworm
+    networks: [private]
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_USER: jetty
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD_FILE: /credentials/pass
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256 --encoding=UTF8"
+    volumes:
+      - pgkeys:/credentials:ro
+      - demo:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD","pg_isready","-U","jetty","-d","postgres","-h","127.0.0.1"]
+      interval: 3s
+      timeout: 2s
+      retries: 35
+  cache:
+    image: valkey/valkey:7.2.17
+    command: ["valkey-server","/credentials/service.conf"]
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+    networks: [private]
+    volumes:
+      - cachekeys:/credentials:ro
+    healthcheck:
+      test: ["CMD-SHELL","valkey-cli ping 2>&1 | grep -Eq 'NOAUTH|PONG'"]
+      interval: 4s
+      timeout: 3s
+      retries: 32
+  h5:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8187:8187"
+    environment:
+      DEMO_STORE: postgres
+      JETTY_KEYS: /keys
+      JETTY_DB: db
+      WEB_ROOT: /demo/dist
+      TZ: UTC
+    networks: [private,view]
+    volumes:
+      - appkeys:/keys:ro
+    healthcheck:
+      test: ["CMD","python","-c","from urllib.request import urlopen; urlopen('http://127.0.0.1:8187/api/v1/health', timeout=4)"]
+      interval: 8s
+      timeout: 5s
+      retries: 22
+networks:
+  private:
+    internal: true
+  view: {}
+volumes:
+  demo: {}
+  appkeys: {}
+  pgkeys: {}
+  cachekeys: {}
+

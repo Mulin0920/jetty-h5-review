@@ -1,0 +1,7 @@
+{
+  "speech_recognition": "synthetic fixture, no microphone",
+  "language": "zh-CN",
+  "on_device_only": true,
+  "review_before_send": true,
+  "number_sent": 1
+}
